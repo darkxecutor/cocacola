@@ -1,0 +1,673 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  overflow-x: hidden;
+  background-color: #f40009;
+}
+
+#header {
+  min-height: 100vh;
+  background-color: #f40009;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+#header::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(244,0,9,1) 0%, rgba(199,0,8,1) 100%);
+  z-index: -1;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 100%;
+  max-width: 1200px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+  position: relative;
+  z-index: 10;
+}
+
+nav .logo {
+  width: 120px;
+  transition: transform 0.3s ease;
+}
+
+nav .logo:hover {
+  transform: scale(1.05);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+nav ul a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav ul a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-menu-btn {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+}
+
+#header .content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  position: relative;
+  z-index: 5;
+  flex-wrap: wrap;
+  padding: 20px 0;
+}
+
+#header .content .content-text {
+  flex: 1;
+  min-width: 300px;
+  padding-right: 40px;
+  animation: slideInLeft 1s ease-out;
+}
+
+#header .content .content-text h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+#header .content .content-text h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.typing-text {
+  position: relative;
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  background-color: #fff;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+  height: 45px;
+  transform: translateY(5px);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+#header .content .content-text p {
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 16px;
+  padding: 15px 30px;
+  background-color: #fff;
+  color: #f40009;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 700;
+  border: 2px solid #fff;
+  text-align: center;
+}
+
+.btn:hover {
+  color: #fff;
+  background-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn.secondary {
+  background-color: transparent;
+  color: #fff;
+}
+
+.btn.secondary:hover {
+  background-color: #fff;
+  color: #f40009;
+}
+
+.features {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 120px;
+}
+
+.feature i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.feature h4 {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.product-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 300px;
+  position: relative;
+}
+
+#header .content img.coke-can {
+  width: 300px;
+  max-width: 100%;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.social {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideInRight 1s ease-out;
+}
+
+.social p {
+  margin-bottom: 15px;
+  font-weight: 500;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #fff;
+}
+
+.social-icons-wrapper {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social .icon {
+  position: relative;
+  background: #fff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social .tooltip {
+  position: absolute;
+  top: 0;
+  font-size: 14px;
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 5px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  white-space: nowrap;
+}
+
+.social .tooltip::before {
+  position: absolute;
+  content: "";
+  height: 8px;
+  width: 8px;
+  bottom: -3px;
+  left: 50%;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social .icon:hover .tooltip {
+  top: -45px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.social .icon:hover span,
+.social .icon:hover .tooltip {
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* الأيقونات باللون الأحمر في الحالة العادية */
+.social .icon svg {
+  fill: #f40009;
+  transition: fill 0.3s ease;
+}
+
+/* إنستغرام - اللون الوردي عند التمرير */
+.social .instagram:hover,
+.social .instagram:hover .tooltip,
+.social .instagram:hover .tooltip::before {
+  background: #e4405f;
+  color: #fff;
+}
+
+.social .instagram:hover svg {
+  fill: #fff;
+}
+
+/* واتساب - اللون الأخضر عند التمرير */
+.social .whatsapp:hover,
+.social .whatsapp:hover .tooltip,
+.social .whatsapp:hover .tooltip::before {
+  background: #25d366;
+  color: #fff;
+}
+
+.social .whatsapp:hover svg {
+  fill: #fff;
+}
+
+/* يوتيوب - اللون الأحمر عند التمرير */
+.social .youtube:hover,
+.social .youtube:hover .tooltip,
+.social .youtube:hover .tooltip::before {
+  background: #ff0000;
+  color: #fff;
+}
+
+.social .youtube:hover svg {
+  fill: #fff;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  position: relative;
+  animation: slideUp 1s ease-out;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.gallery img {
+  width: 250px;
+  max-width: 100%;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.gallery-text {
+  text-align: center;
+  max-width: 300px;
+}
+
+.gallery-text h3 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.gallery-text p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 300px;
+  height: 100%;
+  background-color: #f40009;
+  z-index: 1000;
+  transition: right 0.4s ease;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-menu-header img {
+  width: 50px;
+}
+
+.close-menu {
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+}
+
+.mobile-menu ul {
+  list-style: none;
+}
+
+.mobile-menu ul li {
+  margin-bottom: 20px;
+}
+
+.mobile-menu ul li a {
+  color: white;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.mobile-menu ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  #header .content .content-text h1 {
+    font-size: 2.8rem;
+  }
+  
+  #header .content .content-text h2 {
+    font-size: 2rem;
+    min-height: 50px;
+  }
+  
+  .cursor {
+    height: 35px;
+    transform: translateY(3px);
+  }
+  
+  .social {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    margin-top: 40px;
+    order: 3;
+  }
+  
+  .social p {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-right: 20px;
+    margin-bottom: 0;
+  }
+  
+  .social-icons-wrapper {
+    flex-direction: row;
+  }
+  
+  #header .content {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 0;
+  }
+  
+  #header .content .content-text {
+    padding-right: 0;
+    margin-bottom: 40px;
+  }
+  
+  .product-image {
+    order: 2;
+    margin-bottom: 40px;
+  }
+  
+  .features {
+    justify-content: center;
+  }
+  
+  nav ul {
+    display: none;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  nav {
+    padding: 15px 0;
+  }
+  
+  #header .content .content-text h1 {
+    font-size: 2.2rem;
+  }
+  
+  #header .content .content-text h2 {
+    font-size: 1.6rem;
+    min-height: 40px;
+  }
+  
+  .cursor {
+    height: 28px;
+    transform: translateY(2px);
+  }
+  
+  #header .content img.coke-can {
+    width: 220px;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .features {
+    justify-content: space-around;
+  }
+  
+  .gallery {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .gallery img {
+    width: 200px;
+  }
+  
+  .social-icons-wrapper {
+    gap: 10px;
+  }
+  
+  .social .icon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  #header .content .content-text h1 {
+    font-size: 1.8rem;
+  }
+  
+  #header .content .content-text h2 {
+    font-size: 1.4rem;
+    min-height: 35px;
+  }
+  
+  .cursor {
+    height: 24px;
+    transform: translateY(1px);
+  }
+  
+  #header .content .content-text p {
+    font-size: 1rem;
+  }
+  
+  #header .content img.coke-can {
+    width: 180px;
+  }
+  
+  .feature {
+    max-width: 100px;
+  }
+  
+  .feature i {
+    font-size: 1.5rem;
+  }
+  
+  .feature h4 {
+    font-size: 0.8rem;
+  }
+  
+  .gallery img {
+    width: 180px;
+  }
+  
+  .social p {
+    font-size: 14px;
+    margin-right: 15px;
+  }
+  
+  .social .icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .social .tooltip {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  
+  .social .icon:hover .tooltip {
+    top: -40px;
+  }
